@@ -1,7 +1,7 @@
 # Amazing Taste 🍽️ · المذاق الرائع
 
 A luxury, bilingual (Arabic RTL / English LTR) restaurant website built with
-**Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**.
+**Next.js 15 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS**.
 
 **No database. No backend. No admin login.** All content is static TypeScript in
 `data/`, and ordering happens through **WhatsApp**. Update content via code + redeploy.

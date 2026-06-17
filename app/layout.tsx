@@ -33,11 +33,14 @@ export const metadata: Metadata = {
     title: `${brand.name.en} · ${brand.name.ar}`,
     description: brand.tagline.en,
     url: siteUrl,
+    locale: "ar_SA",
+    images: [{ url: "/logo/logo.png", width: 1200, height: 800, alt: brand.name.en }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${brand.name.en} · ${brand.name.ar}`,
     description: brand.tagline.en,
+    images: ["/logo/logo.png"],
   },
 };
 
@@ -47,12 +50,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const cookieLocale = cookies().get("at_locale")?.value;
+  const cookieLocale = (await cookies()).get("at_locale")?.value;
   const locale: Locale =
     cookieLocale === "en" || cookieLocale === "ar"
       ? (cookieLocale as Locale)

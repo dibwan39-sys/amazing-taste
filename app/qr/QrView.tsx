@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "@/components/common/LanguageProvider";
 
 export function QrView({ dataUrl, url }: { dataUrl: string; url: string }) {
@@ -7,11 +8,12 @@ export function QrView({ dataUrl, url }: { dataUrl: string; url: string }) {
   return (
     <div className="container-page flex flex-col items-center py-12">
       <div className="card flex flex-col items-center gap-5 p-8">
-        <img
+        <Image
           src={dataUrl}
-          alt="Menu QR"
+          alt="Amazing Taste menu QR code"
           width={320}
           height={320}
+          unoptimized
           className="rounded-2xl"
         />
         <p className="text-center text-ink-soft">{t("qr.subtitle")}</p>

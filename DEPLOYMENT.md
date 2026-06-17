@@ -1,6 +1,6 @@
 # 🚀 Amazing Taste — Deployment Guide
 
-**Architecture:** Next.js 14 (App Router) + TypeScript + Tailwind. **No database.**
+**Architecture:** Next.js 15 (App Router) + React 19 + TypeScript + Tailwind. **No database.**
 All content lives in static TypeScript files under `data/`. Ordering is via WhatsApp.
 
 This makes the site a perfect fit for **GitHub + Vercel** — static/serverless, zero
