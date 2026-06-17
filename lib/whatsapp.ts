@@ -1,39 +1,49 @@
 import type { CartItem } from "./cart";
 import { brand } from "@/config/brand";
 
+export type OrderCustomer = {
+  name: string;
+  phone: string;
+  address: string;
+  notes: string;
+  type: "delivery" | "pickup";
+};
+
 /**
- * Build the WhatsApp order message in the exact required format:
- *
- *   مطعم Amazing Taste
- *
- *   تفاصيل الطلب:
- *
- *   اسم المنتج: ...
- *   الكمية: ...
- *   السعر: ₹...
- *   (repeated per product)
- *
- *   الإجمالي:
- *   ₹{total}
- *
- *   يرجى تأكيد الطلب.
+ * Build the WhatsApp order message. Includes product names, quantities,
+ * individual prices, line totals, grand total, and customer information.
  */
-export function buildOrderMessage(items: CartItem[]): string {
-  const lines: string[] = ["مطعم Amazing Taste", "", "تفاصيل الطلب:", ""];
+export function buildOrderMessage(
+  items: CartItem[],
+  customer: OrderCustomer
+): string {
+  const lines: string[] = ["🍽️ مطعم Amazing Taste", "", "📋 تفاصيل الطلب:", ""];
 
   let total = 0;
   for (const item of items) {
-    total += item.price * item.quantity;
-    lines.push(`اسم المنتج: ${item.nameAr}`);
-    lines.push(`الكمية: ${item.quantity}`);
-    lines.push(`السعر: ₹${item.price}`);
+    const lineTotal = item.price * item.quantity;
+    total += lineTotal;
+    lines.push(`• ${item.nameAr}`);
+    lines.push(`  الكمية: ${item.quantity}`);
+    lines.push(`  السعر: ₹${item.price}`);
+    lines.push(`  الإجمالي للصنف: ₹${lineTotal}`);
     lines.push("");
   }
 
-  lines.push("الإجمالي:");
-  lines.push(`₹${total}`);
+  lines.push(`💰 الإجمالي الكلي: ₹${total}`);
   lines.push("");
-  lines.push("يرجى تأكيد الطلب.");
+  lines.push("👤 بيانات العميل:");
+  lines.push(`الاسم: ${customer.name}`);
+  lines.push(`الجوال: ${customer.phone}`);
+  lines.push(`نوع الطلب: ${customer.type === "delivery" ? "توصيل 🛵" : "استلام 🏪"}`);
+  if (customer.type === "delivery" && customer.address.trim()) {
+    lines.push(`العنوان: ${customer.address}`);
+  }
+  if (customer.notes.trim()) {
+    lines.push(`ملاحظات: ${customer.notes}`);
+  }
+  lines.push("");
+  lines.push("✅ يرجى تأكيد الطلب.");
 
   return lines.join("\n");
 }

@@ -15,38 +15,74 @@ export type CheckoutForm = {
   type: "delivery" | "pickup";
 };
 
-export function CheckoutButton(_props?: { form?: CheckoutForm }) {
-  const { t } = useLanguage();
+export function CheckoutButton({ form }: { form: CheckoutForm }) {
+  const { t, isAr } = useLanguage();
   const { items, clear, closeCart } = useCart();
   const router = useRouter();
-  const [phase, setPhase] = useState<"idle" | "success">("idle");
+  const [phase, setPhase] = useState<"idle" | "loading" | "success">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  function validate(): string | null {
+    if (items.length === 0)
+      return isAr ? "السلة فارغة" : "Your cart is empty";
+    if (!form.name.trim())
+      return isAr ? "يرجى إدخال الاسم" : "Please enter your name";
+    if (!form.phone.trim())
+      return isAr ? "يرجى إدخال رقم الجوال" : "Please enter your phone number";
+    if (form.type === "delivery" && !form.address.trim())
+      return isAr ? "يرجى إدخال عنوان التوصيل" : "Please enter a delivery address";
+    return null;
+  }
 
   function handleCheckout() {
-    if (items.length === 0) return;
+    const err = validate();
+    if (err) {
+      setError(err);
+      return;
+    }
+    setError(null);
+    setPhase("loading");
 
-    // Build the order message and open WhatsApp — the only order channel.
-    const url = buildWhatsAppUrl(buildOrderMessage(items));
-
-    setPhase("success");
-    setTimeout(() => {
-      window.open(url, "_blank");
-      clear();
-      closeCart();
+    try {
+      const url = buildWhatsAppUrl(buildOrderMessage(items, form));
+      // brief loading → success animation → open WhatsApp
+      setTimeout(() => {
+        setPhase("success");
+        setTimeout(() => {
+          const win = window.open(url, "_blank");
+          if (!win) window.location.href = url; // popup blocked → same-tab fallback
+          clear();
+          closeCart();
+          setPhase("idle");
+          router.push("/");
+        }, 1200);
+      }, 400);
+    } catch {
       setPhase("idle");
-      router.push("/");
-    }, 1300);
+      setError(isAr ? "حدث خطأ، حاول مجدداً" : "Something went wrong, please try again");
+    }
   }
 
   return (
     <>
       <button
         onClick={handleCheckout}
-        disabled={items.length === 0 || phase === "success"}
+        disabled={items.length === 0 || phase !== "idle"}
         className="btn-primary w-full text-base"
       >
         <WhatsAppIcon className="h-5 w-5" />
-        {t("checkout.submit")}
+        {phase === "loading"
+          ? isAr
+            ? "جارٍ التحضير..."
+            : "Preparing..."
+          : t("checkout.submit")}
       </button>
+
+      {error && (
+        <p role="alert" className="mt-2 text-center text-sm font-semibold text-red-500">
+          {error}
+        </p>
+      )}
 
       {phase === "success" && (
         <div className="fixed inset-0 z-[60] grid place-items-center bg-noir/70 backdrop-blur-sm">

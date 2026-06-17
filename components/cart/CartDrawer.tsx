@@ -5,7 +5,6 @@ import { useLanguage } from "@/components/common/LanguageProvider";
 import { useCart } from "@/lib/cart";
 import { formatPrice, cn } from "@/lib/utils";
 import { CartItem } from "./CartItem";
-import { CheckoutButton } from "./CheckoutButton";
 
 export function CartDrawer() {
   const { t, locale } = useLanguage();
@@ -81,17 +80,14 @@ export function CartDrawer() {
                 {formatPrice(subtotal, locale)}
               </span>
             </div>
-            {/* Confirm goes straight to WhatsApp */}
-            <CheckoutButton
-              form={{ name: "", phone: "", address: "", notes: "", type: "pickup" }}
-            />
+            {/* Checkout collects customer info on the cart page, then sends to WhatsApp */}
+            <Link href="/cart" onClick={closeCart} className="btn-primary w-full text-base">
+              {t("cart.checkout")}
+            </Link>
             <div className="flex items-center justify-between text-sm">
               <button onClick={clear} className="text-red-500 hover:underline">
                 {t("cart.clear")}
               </button>
-              <Link href="/cart" onClick={closeCart} className="text-ink-soft hover:underline">
-                {t("nav.cart")}
-              </Link>
               <button onClick={closeCart} className="text-ink-soft hover:underline">
                 {t("cart.continue")}
               </button>

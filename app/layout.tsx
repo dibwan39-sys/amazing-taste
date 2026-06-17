@@ -34,13 +34,15 @@ export const metadata: Metadata = {
     description: brand.tagline.en,
     url: siteUrl,
     locale: "ar_SA",
-    images: [{ url: "/logo/logo.png", width: 1200, height: 800, alt: brand.name.en }],
+    images: [
+      { url: "/menu/cheese-manakish.png", width: 1200, height: 800, alt: brand.name.en },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${brand.name.en} · ${brand.name.ar}`,
     description: brand.tagline.en,
-    images: ["/logo/logo.png"],
+    images: ["/menu/cheese-manakish.png"],
   },
 };
 

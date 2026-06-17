@@ -13,9 +13,6 @@ export type OfferDTO = {
   active: boolean;
 };
 
-const u = (q: string) =>
-  `https://images.unsplash.com/${q}?auto=format&fit=crop&w=900&q=80`;
-
 export const offers: OfferDTO[] = [
   {
     id: "breakfast-platter",
@@ -23,7 +20,7 @@ export const offers: OfferDTO[] = [
     titleEn: "Breakfast Platter",
     descAr: "٤ مناقيش متنوعة + لبنة + شاي للعائلة",
     descEn: "4 assorted manakish + labneh + tea for the family",
-    image: u("photo-1565299624946-b28f40a0ae38"),
+    image: "/menu/cheese-manakish.png",
     discountPct: 25,
     badgeAr: "الأكثر طلباً",
     badgeEn: "Best Seller",
@@ -35,7 +32,7 @@ export const offers: OfferDTO[] = [
     titleEn: "Pastry Deal",
     descAr: "اشترِ ٣ صفائح واحصل على الرابعة مجاناً",
     descEn: "Buy 3 sfiha and get the fourth free",
-    image: u("photo-1541592106381-b31e9677c0e5"),
+    image: "/menu/meat-sfiha.png",
     discountPct: 25,
     badgeAr: "لفترة محدودة",
     badgeEn: "Limited Time",
@@ -47,7 +44,7 @@ export const offers: OfferDTO[] = [
     titleEn: "Steak Night",
     descAr: "ستيك لحم أو دجاج بخصم خاص كل خميس",
     descEn: "Beef or chicken steak at a special discount every Thursday",
-    image: u("photo-1600891964092-4316c288032e"),
+    image: "/menu/beef-steak.png",
     discountPct: 20,
     badgeAr: "جديد",
     badgeEn: "New",

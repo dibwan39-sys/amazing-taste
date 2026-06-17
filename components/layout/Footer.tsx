@@ -20,11 +20,14 @@ export function Footer() {
           <p className="lead mt-4 max-w-sm text-white/60">
             {isAr ? brand.tagline.ar : brand.tagline.en}
           </p>
-          <div className="mt-5 flex gap-3 text-xl">
-            <a href={brand.social.instagram} aria-label="Instagram" className="transition hover:opacity-70">📸</a>
-            <a href={brand.social.twitter} aria-label="Twitter" className="transition hover:opacity-70">🐦</a>
-            <a href={brand.social.tiktok} aria-label="TikTok" className="transition hover:opacity-70">🎵</a>
-          </div>
+          <a
+            href={`https://wa.me/${brand.contact.whatsapp.replace(/\D/g, "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#1ebe5b]"
+          >
+            💬 {t("cart.whatsapp")}
+          </a>
         </div>
 
         {/* Quick links */}
@@ -49,9 +52,8 @@ export function Footer() {
             {t("footer.contact")}
           </h3>
           <ul className="space-y-2 text-sm">
-            <li>📍 {isAr ? brand.contact.address.ar : brand.contact.address.en}</li>
+            <li>📍 {isAr ? brand.contact.serviceArea.ar : brand.contact.serviceArea.en}</li>
             <li dir="ltr">📞 {brand.contact.phone}</li>
-            <li>✉️ {brand.contact.email}</li>
             <li>🕒 {isAr ? brand.hours.ar : brand.hours.en}</li>
           </ul>
         </div>
