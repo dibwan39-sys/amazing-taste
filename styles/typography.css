@@ -1,0 +1,53 @@
+/* Typography — luxury pairing:
+   Playfair Display (display/headings, Latin) + Inter (body, Latin) + Cairo (Arabic). */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap");
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* Arabic glyphs render with Cairo even inside display headings. */
+:lang(ar) h1,
+:lang(ar) h2,
+:lang(ar) h3,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  font-family: "Cairo", var(--font-display);
+  letter-spacing: 0;
+}
+
+.heading-xl {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.heading-lg {
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  line-height: 1.12;
+}
+
+.heading-md {
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  line-height: 1.2;
+}
+
+.lead {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.75;
+  opacity: 0.85;
+}
+
+/* Elegant gold-foil text for accents */
+.text-gold-foil {
+  background: linear-gradient(90deg, #b07d20, #e4c266, #c9962a, #f6edcf, #c9962a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}

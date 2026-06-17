@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "./theme.css";
+@import "./typography.css";
+
+@layer base {
+  :root {
+    --font-sans: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Playfair Display", "Cairo", Georgia, serif;
+  }
+
+  /* Arabic body text uses Cairo for proper shaping. */
+  :lang(ar),
+  [dir="rtl"] {
+    --font-sans: "Cairo", "Inter", system-ui, sans-serif;
+  }
+
+  * {
+    @apply border-brand-100/60;
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+
+  /* Smooth scrolling for in-page anchors */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Logical direction-aware utilities */
+  [dir="rtl"] .flip-x {
+    transform: scaleX(-1);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-card ring-1 ring-brand-100/70;
+  }
+
+  /* Luxury hover lift for product / offer / review cards. */
+  .card-lift {
+    @apply transition duration-300 hover:-translate-y-1 hover:shadow-gold hover:ring-brand-300;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Gold primary on dark text — the signature CTA. */
+  .btn-primary {
+    @apply btn bg-gradient-to-b from-brand-300 to-brand-500 text-noir shadow-gold hover:from-brand-400 hover:to-brand-600 active:to-brand-700;
+  }
+
+  /* Black button with gold text. */
+  .btn-dark {
+    @apply btn bg-noir text-brand-300 ring-1 ring-brand-500/40 hover:bg-noir-800;
+  }
+
+  .btn-outline {
+    @apply btn border border-brand-400/70 bg-transparent text-brand-700 hover:bg-brand-50;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-soft hover:bg-brand-50;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-brand-200 bg-white px-4 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-ink-soft/50 focus:border-brand-400 focus:ring-2 focus:ring-brand-200;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium;
+  }
+}
+
+@layer components {
+  /* Hairline gold divider used in luxury sections. */
+  .gold-rule {
+    @apply mx-auto h-px w-24 bg-gradient-to-r from-transparent via-brand-400 to-transparent;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: theme("colors.brand.400");
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: theme("colors.noir.900");
+}
+
+::selection {
+  background: theme("colors.brand.400");
+  color: theme("colors.noir.DEFAULT");
+}
