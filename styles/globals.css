@@ -24,6 +24,9 @@
   body {
     @apply bg-cream text-ink antialiased;
     font-family: var(--font-sans);
+    /* Prevent any off-canvas panel from causing horizontal scroll on mobile.
+       `clip` (not `hidden`) keeps the sticky navbar working. */
+    overflow-x: clip;
   }
 
   /* Smooth scrolling for in-page anchors */

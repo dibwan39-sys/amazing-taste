@@ -61,8 +61,8 @@ export function Gallery({
             aria-label={img.alt}
             className={cn(
               "group relative aspect-square overflow-hidden rounded-2xl bg-noir/5 ring-1 ring-brand-100 transition duration-300 hover:ring-brand-400 hover:shadow-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
-              // give the first tile a hero span for a premium, editorial layout
-              i === 0 && "col-span-2 row-span-2"
+              // hero tile: wide banner on larger screens only (safe on mobile — no row-span)
+              i === 0 && "sm:col-span-2 sm:aspect-[2/1]"
             )}
           >
             <Image
@@ -105,14 +105,14 @@ export function Gallery({
           <button
             onClick={(e) => { e.stopPropagation(); move(-1); }}
             aria-label="Previous"
-            className="absolute start-4 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
+            className="absolute start-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
           >
             ‹
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); move(1); }}
             aria-label="Next"
-            className="absolute end-4 bottom-1/2 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
+            className="absolute end-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
           >
             ›
           </button>
